@@ -135,6 +135,7 @@ No real firewall or device settings are changed.
   decryption, keys, symmetric and asymmetric encryption
 - [Part 26](https://shrek696.github.io/DuckExplains-26/): antivirus
 - [Part 27](https://shrek696.github.io/DuckExplains-27/): social engineering
+- [Part 28 — Advanced IT Reading Challenge](https://shrek696.github.io/DuckExplains-28/)
 
 ---
 
