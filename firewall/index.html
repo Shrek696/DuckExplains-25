@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        The duck needs a security guard
+  5. Card 2        Firewall = controls network traffic using rules
+  6. Card 3        What can a firewall do?
+  7. Card 4        Device firewall or network firewall?
+  8. Card 5        Does a firewall block every danger?
+  9. Card 6        Firewalls control traffic using rules
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a firewall? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a firewall?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+    <symbol id="guard" viewBox="0 -26 240 236"><use href="#duck" x="0" y="-26" width="240" height="236"/><path d="M100 40Q98 24 90 12Q84 0 98 -6Q138 -24 182 -8Q194 -3 188 10Q180 24 179 38Q140 24 100 40Z" fill="#3f8cff"/><path d="M100 40Q98 24 94 17Q140 4 185 15Q180 26 179 38Q140 24 100 40Z" fill="#000" opacity=".17"/><path d="M99 28Q139 11 181 26L179 42Q140 27 101 43Z" fill="#1f3157"/><path d="M128 35Q160 27 180 34Q198 38 207 49Q200 54 190 52Q162 43 134 48Q127 42 128 35Z" fill="#24262d"/><path d="M146 37Q168 34 184 41" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M101 4Q112 -3 126 -6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M145 -9Q152 -4 161 -4V7Q161 19 145 26Q129 19 129 7V-4Q138 -4 145 -9Z" fill="#ffd91a"/><path d="M145 -1L148 5L154 6L149.5 10.5L151 17L145 13.5L139 17L140.5 10.5L136 6L142 5Z" fill="#fff"/></symbol>
+    <symbol id="laptop" viewBox="0 0 100 100"><path d="M22 14H78Q86 14 86 22V72H14V22Q14 14 22 14Z" fill="#fff"/><rect x="20" y="20" width="60" height="46" rx="3" fill="#24262d"/><path d="M2 72H98V76Q98 86 88 86H12Q2 86 2 76Z" fill="#b9bcc4"/><path d="M2 78H98Q97 86 88 86H12Q3 86 2 78Z" fill="#000" opacity=".17"/><path d="M40 72H60V73Q60 77 56 77H44Q40 77 40 73Z" fill="#7d8798"/></symbol>
+    <symbol id="wall" viewBox="0 0 100 100"><rect x="1" y="5" width="98" height="91" rx="6" fill="#8f4a1c"/><rect x="4" y="8.0" width="28.7" height="14.6" rx="2.5" fill="#ffa866"/><rect x="35.7" y="8.0" width="28.6" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="67.3" y="8.0" width="28.7" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="4" y="25.6" width="12.8" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="19.8" y="25.6" width="28.6" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="51.4" y="25.6" width="28.6" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="83" y="25.6" width="13" height="14.6" rx="2.5" fill="#ffa866"/><rect x="4" y="43.2" width="28.7" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="35.7" y="43.2" width="28.6" height="14.6" rx="2.5" fill="#ffa866"/><rect x="67.3" y="43.2" width="28.7" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="4" y="60.8" width="12.8" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="19.8" y="60.8" width="28.6" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="51.4" y="60.8" width="28.6" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="83" y="60.8" width="13" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="4" y="78.4" width="28.7" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="35.7" y="78.4" width="28.6" height="14.6" rx="2.5" fill="#ff8c42"/><rect x="67.3" y="78.4" width="28.7" height="14.6" rx="2.5" fill="#ffa866"/><path d="M1 82Q50 91 99 82V90Q99 96 93 96H7Q1 96 1 90Z" fill="#000" opacity=".17"/><path d="M8 13.5H25" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></symbol>
+    <symbol id="gate" viewBox="0 0 100 100"><path d="M23 40Q40 38 47 26V88H23M77 40Q60 38 53 26V88H77M23 72H47M53 72H77M31 40V88M39 36V88M61 36V88M69 40V88" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="41" y="52" width="18" height="15" rx="4" fill="#ffc247"/><path d="M50 57V61" stroke="#0b0d14" stroke-width="4" stroke-linecap="round"/><path d="M4 26H20V94H4ZM80 26H96V94H80Z" fill="#7d8798"/><path d="M14 26H20V94H14ZM90 26H96V94H90Z" fill="#000" opacity=".17"/><rect x="1" y="19" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="77" y="19" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="1" y="87" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="77" y="87" width="22" height="9" rx="3" fill="#b9bcc4"/><circle cx="12" cy="11" r="8" fill="#ff8c42"/><circle cx="88" cy="11" r="8" fill="#ff8c42"/><path d="M8 10Q9 7 12 7M84 10Q85 7 88 7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></symbol>
+    <symbol id="open-gate" viewBox="0 0 100 100"><path d="M23 40Q29 38 32 30V94L23 88M77 40Q71 38 68 30V94L77 88M23 72L32 76M77 72L68 76M27.5 39V90M72.5 39V90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 26H20V94H4ZM80 26H96V94H80Z" fill="#7d8798"/><path d="M14 26H20V94H14ZM90 26H96V94H90Z" fill="#000" opacity=".17"/><rect x="1" y="19" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="77" y="19" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="1" y="87" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="77" y="87" width="22" height="9" rx="3" fill="#b9bcc4"/><circle cx="12" cy="11" r="8" fill="#ff8c42"/><circle cx="88" cy="11" r="8" fill="#ff8c42"/><path d="M8 10Q9 7 12 7M84 10Q85 7 88 7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></symbol>
+    <symbol id="parcel" viewBox="0 0 100 100"><path d="M50 6L92 26V74L50 94L8 74V26Z" fill="currentColor"/><path d="M50 46L92 26V74L50 94Z" fill="#000" opacity=".17"/><path d="M8 26L50 6L92 26L50 46Z" fill="#eab474"/><path d="M25 18L67 38V55L58 51V43L17 22Z" fill="#fff"/></symbol>
+    <symbol id="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#4fdc6b"/><path d="M29 52L44 67L72 35" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="stop" viewBox="0 0 100 100"><path d="M31 4H69L96 31V69L69 96H31L4 69V31Z" fill="#ff4438"/><path d="M33 10H67L90 33V67L67 90H33L10 67V33Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M19.3 54.5Q19.9 54.9 21.2 55.7Q22.6 56.4 23.8 56.4Q25 56.4 25 55.5Q25 55 24.7 54.7Q24.3 54.4 23.4 54Q22.5 53.5 22 53.3Q21.6 53 20.8 52.5Q20 51.9 19.6 51.3Q18.5 49.7 18.5 47.2Q18.5 44.6 20.4 42.9Q22.2 41.2 25.3 41.2Q27.3 41.2 29.1 41.6Q30.8 42.1 30.9 42.8Q30.9 42.9 30.9 42.9Q30.9 44 30.3 45.5Q29.6 47 29.4 47.2Q27.5 46.2 26.1 46.2Q24.7 46.2 24.7 47.3Q24.7 47.9 25.7 48.4Q25.9 48.5 26.4 48.7Q26.8 48.9 27.4 49.2Q27.9 49.5 28.6 49.9Q29.2 50.3 30 51Q31.5 52.4 31.5 54.8Q31.5 57.8 29.8 59.8Q28.1 61.7 24.6 61.8Q22.8 61.8 21.5 61.5Q20.1 61.2 19 60.4Q18 59.6 18 58.4Q18 57.2 18.4 56Q18.9 54.9 19.3 54.5ZM42.4 61Q42.4 61.6 39.6 61.6Q36.8 61.6 36.8 61V46.6H33.3Q32.8 46.6 32.6 45.3Q32.5 44.7 32.5 44Q32.5 43.4 32.6 42.7Q32.8 41.4 33.3 41.4H45.8Q46.3 41.4 46.5 42.7Q46.6 43.4 46.6 44Q46.6 44.7 46.5 45.3Q46.3 46.6 45.8 46.6H42.4ZM56.8 61.8Q52.7 61.8 50.2 59.1Q47.6 56.5 47.6 51.4Q47.6 46.4 50.2 43.8Q52.8 41.2 56.8 41.2Q60.9 41.2 63.4 43.7Q65.9 46.3 65.9 51.5Q65.9 56.7 63.3 59.2Q60.8 61.8 56.8 61.8ZM56.8 46.7Q55.4 46.7 54.5 47.9Q53.5 49.2 53.5 51.5Q53.5 53.8 54.4 55Q55.3 56.2 56.8 56.2Q58.2 56.2 59.1 55Q60 53.7 60 51.4Q60 49.1 59.1 47.9Q58.1 46.7 56.8 46.7ZM70.7 61.6Q68.1 61.6 68.1 61V42.4Q68.1 41.4 69 41.4H74Q78.2 41.4 80.1 43.2Q82 44.9 82 48.3Q82 51 80.2 53.3Q79.3 54.4 77.6 55.1Q75.9 55.8 73.6 55.8V61Q73.6 61.3 72.5 61.4Q71.4 61.6 70.7 61.6ZM73.6 46.4V50.9H74Q75 50.9 75.7 50.3Q76.4 49.7 76.4 48.5Q76.4 47.4 75.9 46.9Q75.4 46.4 74.2 46.4Z" fill="#fff"/></symbol>
+    <symbol id="list" viewBox="0 0 100 100"><rect x="12" y="10" width="76" height="86" rx="10" fill="#cf8a48"/><rect x="19" y="18" width="62" height="71" rx="4" fill="#fff"/><rect x="33" y="4" width="34" height="18" rx="6" fill="#7d8798"/><circle cx="50" cy="11" r="3" fill="#fff"/><path d="M27 36L32 41L40 31M27 55L32 60L40 50M27 74L32 79L40 69" fill="none" stroke="#4fdc6b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 37H73M50 56H73M50 75H66" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="shield" viewBox="0 0 100 100"><path d="M50 4Q68 16 90 17V47Q90 80 50 97Q10 80 10 47V17Q32 16 50 4Z" fill="#45edaa"/><path d="M50 4Q68 16 90 17V47Q90 80 50 97Z" fill="#000" opacity=".17"/><path d="M20 45V26Q30 25 38 21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M30 50L45 65L71 35" fill="none" stroke="#0b0d14" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="cloud" viewBox="0 0 100 100"><path d="M26 82C12 82 3 73 3 61C3 50 12 43 23 44C23 29 35 18 50 18C64 18 74 27 76 39C89 38 97 48 97 60C97 73 88 82 74 82Z" fill="#fff"/><path d="M5 68C24 78 76 78 95 68C92 77 84 82 74 82H26C15 82 8 77 5 68Z" fill="#000" opacity=".13"/></symbol>
+    <symbol id="green-light" viewBox="0 0 100 100"><path d="M50 84V96" stroke="#7d8798" stroke-width="12"/><path d="M32 96H68" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round"/><rect x="22" y="2" width="56" height="86" rx="16" fill="#8b8f9b"/><rect x="28" y="8" width="44" height="74" rx="12" fill="#24262d"/><circle cx="50" cy="27" r="15" fill="#64211d"/><circle cx="50" cy="63" r="21" fill="#4fdc6b" opacity=".3"/><circle cx="50" cy="63" r="16" fill="#4fdc6b"/><path d="M42 64L48 70L58 57" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="red-light" viewBox="0 0 100 100"><path d="M50 84V96" stroke="#7d8798" stroke-width="12"/><path d="M32 96H68" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round"/><rect x="22" y="2" width="56" height="86" rx="16" fill="#8b8f9b"/><rect x="28" y="8" width="44" height="74" rx="12" fill="#24262d"/><circle cx="50" cy="27" r="21" fill="#ff4438" opacity=".3"/><circle cx="50" cy="27" r="16" fill="#ff4438"/><path d="M42 27H58" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="63" r="15" fill="#1c5a30"/></symbol>
+    <symbol id="phone" viewBox="0 0 100 100"><rect x="22" y="2" width="56" height="96" rx="12" fill="#fff"/><rect x="29" y="12" width="42" height="70" rx="4" fill="#3f8cff"/><path d="M29 62L71 34V78Q71 82 67 82H33Q29 82 29 78Z" fill="#fff" opacity=".22"/><circle cx="50" cy="90" r="4" fill="#b9bcc4"/></symbol>
+    <symbol id="server" viewBox="0 0 100 100"><path d="M24 90V95M76 90V95" stroke="#7d8798" stroke-width="10" stroke-linecap="round"/><rect x="11" y="4" width="78" height="88" rx="10" fill="#fff"/><path d="M11 78Q50 88 89 78V82Q89 92 79 92H21Q11 92 11 82Z" fill="#000" opacity=".17"/><rect x="19" y="12" width="62" height="20" rx="5" fill="#24262d"/><circle cx="29" cy="22" r="4" fill="#4fdc6b"/><circle cx="41" cy="22" r="4" fill="#3fd8ff"/><path d="M55 19H73M55 25H73" stroke="#7d8798" stroke-width="3" stroke-linecap="round"/><rect x="19" y="36" width="62" height="20" rx="5" fill="#24262d"/><circle cx="29" cy="46" r="4" fill="#4fdc6b"/><circle cx="41" cy="46" r="4" fill="#ffd91a"/><path d="M55 43H73M55 49H73" stroke="#7d8798" stroke-width="3" stroke-linecap="round"/><rect x="19" y="60" width="62" height="20" rx="5" fill="#24262d"/><circle cx="29" cy="70" r="4" fill="#4fdc6b"/><circle cx="41" cy="70" r="4" fill="#3fd8ff"/><path d="M55 67H73M55 73H73" stroke="#7d8798" stroke-width="3" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: What is a firewall?">
+
+  <section id="card-1">
+    <h1>The duck needs a security guard</h1>
+    <button class="scene-button" aria-label="Tap the computer">
+      <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <use href="#laptop" x="245" y="90" width="153" height="153"/><g class="before"><g class="hopper"><use href="#duck" x="94" y="2" width="153" height="153"/></g></g><g class="after"><g class="hopper"><use href="#guard" x="94" y="2" width="153" height="153"/></g><g class="pop-in" style="--wait:0.00s"><use href="#gate" x="133" y="127" width="129" height="129"/></g></g><g class="approach"><use href="#parcel" x="6" y="64" width="66" height="66" color="#ff8c42"/></g><g class="approach"><use href="#parcel" x="64" y="121" width="66" height="66" color="#54baff"/></g><g class="approach"><use href="#parcel" x="5" y="175" width="66" height="66" color="#b794ff"/></g>
+    </svg>
+    </button>
+    <p aria-live="polite">Tap the computer</p>
+  </section>
+
+  <section id="card-2">
+    <h2>Firewall = controls network traffic using rules</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <use href="#cloud" x="0" y="66" width="103" height="103"/><use href="#laptop" x="284" y="79" width="115" height="115"/><g class="hopper"><use href="#guard" x="126" y="-4" width="120" height="120"/></g><g class="before"><use href="#parcel" x="40" y="150" width="82" height="82"/><use href="#check" x="81" y="191" width="41" height="41"/></g><g class="after"><g class="pop-in" style="--wait:0.00s"><use href="#wall" x="92" y="103" width="116" height="116"/></g><g class="opening"><use href="#gate" x="168" y="111" width="126" height="126"/></g><g class="opened"><use href="#open-gate" x="168" y="111" width="126" height="126"/></g><g class="slide-in" style="--from-x:-263px;--from-y:-20px;--wait:0.36s"><use href="#parcel" x="302" y="170" width="77" height="77"/><use href="#check" x="340" y="208" width="38" height="38"/></g></g>
+    </svg>
+    <button class="action-btn">Activate</button>
+    <p aria-live="polite">Firewalls can be software or devices.</p>
+  </section>
+
+  <section id="card-3">
+    <h2>What can a firewall do?</h2>
+    <div class="things">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#check" x="0" y="0" width="100" height="100"/></svg><b>Allow</b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#stop" x="0" y="0" width="100" height="100"/></svg><b>Block</b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#list" x="0" y="0" width="100" height="100"/></svg><b>Log</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="idle"><g class="hopper"><use href="#guard" x="97" y="10" width="224" height="224"/></g></g>
+      <g class="option still o0"><g class="hopper"><use href="#guard" x="8" y="0" width="124" height="124"/></g><use href="#open-gate" x="154" y="106" width="135" height="135"/><use href="#check" x="234" y="79" width="64" height="64"/><g class="slide-in" style="--from-x:-270px;--from-y:0px;--wait:0.00s"><use href="#parcel" x="284" y="150" width="90" height="90"/><use href="#check" x="329" y="195" width="45" height="45"/></g><g class="pop-in" style="--wait:0.00s"><use href="#green-light" x="307" y="6" width="104" height="104"/></g></g>
+      <g class="option still o1"><g class="hopper"><use href="#guard" x="8" y="0" width="124" height="124"/></g><use href="#gate" x="154" y="106" width="135" height="135"/><use href="#stop" x="234" y="79" width="64" height="64"/><g class="slide-in" style="--from-x:-35px;--from-y:0px;--wait:0.00s"><use href="#parcel" x="49" y="150" width="90" height="90"/><use href="#stop" x="94" y="195" width="45" height="45"/></g><g class="pop-in" style="--wait:0.00s"><use href="#red-light" x="307" y="6" width="104" height="104"/></g></g>
+      <g class="option still o2"><use href="#list" x="110" y="0" width="218" height="218"/><g class="pop-in" style="--wait:0.00s"><rect x="46" y="170" width="308" height="70" rx="15" fill="#24262d"/><use href="#check" x="52" y="176" width="58" height="58"/><text x="225" y="214" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="28" text-anchor="middle">Parcel A allowed</text></g></g>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4">
+    <h2>Device firewall or network firewall?</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="idle"><g class="hopper"><use href="#guard" x="90" y="5" width="238" height="238"/></g></g>
+      <g class="option still o0"><g class="hopper"><use href="#guard" x="0" y="81" width="166" height="166"/></g><use href="#laptop" x="139" y="7" width="234" height="234"/><g class="pop-in" style="--wait:0.00s"><use href="#shield" x="267" y="105" width="130" height="130"/></g></g>
+      <g class="option still o1"><path d="M55 141H318M267 140L328 45M267 140L328 229" stroke="#697083" stroke-width="6" stroke-linecap="round" fill="none"/><use href="#cloud" x="0" y="78" width="129" height="129"/><use href="#gate" x="125" y="70" width="153" height="153"/><g class="hopper"><use href="#guard" x="84" y="-3" width="100" height="100"/></g><use href="#laptop" x="294" y="0" width="91" height="91"/><use href="#phone" x="294" y="90" width="91" height="91"/><use href="#server" x="294" y="178" width="91" height="91"/></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">Device</button>
+      <button data-side="1" aria-pressed="false">Network</button>
+    </div>
+    <p aria-live="polite">Try both</p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Does a firewall block every danger?</h2>
+    <svg class="scene" viewBox="-80 -40 560 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-thing"><use href="#wall" x="-30" y="76" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#shield" x="66" y="-36" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#gate" x="314" y="66" width="118" height="118"/></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers side-by-side">
+      <button id="wrong-answer" data-feedback="Nope. Firewalls cannot stop everything.">Yes</button>
+      <button id="right-answer" data-feedback="Right! Other protections are important too.">No</button>
+    </div>
+    <p id="card-5-text" aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#wall" x="169" y="275" width="64" height="64"/>
+    </svg>
+    <h2>Firewalls control traffic using rules</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../traffic/index.html">Next: What is network traffic?</a>
+      <button id="play-again">Play again</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

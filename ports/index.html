@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        Which door should the package enter?
+  5. Card 2        Port = a numbered communication endpoint
+  6. Card 3        Different services use different doors
+  7. Card 4        IP address or port?
+  8. Card 5        What does the door represent?
+  9. Card 6        Ports help data reach the right service
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a port? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a port?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+    <symbol id="guard" viewBox="0 -26 240 236"><use href="#duck" x="0" y="-26" width="240" height="236"/><path d="M100 40Q98 24 90 12Q84 0 98 -6Q138 -24 182 -8Q194 -3 188 10Q180 24 179 38Q140 24 100 40Z" fill="#3f8cff"/><path d="M100 40Q98 24 94 17Q140 4 185 15Q180 26 179 38Q140 24 100 40Z" fill="#000" opacity=".17"/><path d="M99 28Q139 11 181 26L179 42Q140 27 101 43Z" fill="#1f3157"/><path d="M128 35Q160 27 180 34Q198 38 207 49Q200 54 190 52Q162 43 134 48Q127 42 128 35Z" fill="#24262d"/><path d="M146 37Q168 34 184 41" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M101 4Q112 -3 126 -6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M145 -9Q152 -4 161 -4V7Q161 19 145 26Q129 19 129 7V-4Q138 -4 145 -9Z" fill="#ffd91a"/><path d="M145 -1L148 5L154 6L149.5 10.5L151 17L145 13.5L139 17L140.5 10.5L136 6L142 5Z" fill="#fff"/></symbol>
+    <symbol id="parcel" viewBox="0 0 100 100"><path d="M50 6L92 26V74L50 94L8 74V26Z" fill="currentColor"/><path d="M50 46L92 26V74L50 94Z" fill="#000" opacity=".17"/><path d="M8 26L50 6L92 26L50 46Z" fill="#eab474"/><path d="M25 18L67 38V55L58 51V43L17 22Z" fill="#fff"/></symbol>
+    <symbol id="mail" viewBox="0 0 100 100"><rect x="5" y="18" width="90" height="64" rx="8" fill="#fff"/><path d="M9 76L38 50M91 76L62 50" stroke="#b9bcc4" stroke-width="5" stroke-linecap="round"/><path d="M9 24L50 58L91 24" fill="none" stroke="#b9bcc4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="browser" viewBox="0 0 100 100"><rect x="4" y="8" width="92" height="84" rx="10" fill="#fff"/><path d="M4 28V18Q4 8 14 8H86Q96 8 96 18V28Z" fill="#b9bcc4"/><circle cx="15" cy="18" r="4" fill="#ff4438"/><circle cx="27" cy="18" r="4" fill="#ffd91a"/><circle cx="39" cy="18" r="4" fill="#4fdc6b"/><rect x="49" y="13" width="41" height="10" rx="5" fill="#fff"/></symbol>
+    <symbol id="game" viewBox="0 0 100 100"><path d="M28 24H72Q90 24 94 46L98 72Q98 86 86 86Q78 86 72 76L68 70H32L28 76Q22 86 14 86Q2 86 2 72L6 46Q10 24 28 24Z" fill="#b07cff"/><path d="M30 36V58M19 47H41" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="66" cy="54" r="7" fill="#ffd91a"/><circle cx="79" cy="42" r="7" fill="#4fdc6b"/></symbol>
+    <symbol id="door" viewBox="0 0 100 100"><g transform="translate(24 2) scale(.4)"><rect width="130" height="240" rx="10" fill="currentColor"/><rect width="130" height="240" rx="10" fill="#000" opacity=".35"/><rect x="11" y="11" width="108" height="229" rx="4" fill="currentColor"/><path d="M27 30H103V92H27ZM27 140H103V216H27Z" fill="#000" opacity=".17"/><circle cx="101" cy="118" r="8" fill="#ffd91a"/></g></symbol>
+    <symbol id="building" viewBox="0 0 100 100"><path d="M6 10H94V94H6Z" fill="#fff"/><rect x="1" y="4" width="98" height="10" rx="3" fill="#b794ff"/><path d="M1 10H99V11Q99 14 96 14H4Q1 14 1 11Z" fill="#000" opacity=".17"/><rect x="14" y="19" width="16" height="15" rx="2" fill="#ffd91a"/><path d="M22 19V34" stroke="#b9bcc4" stroke-width="2.5"/><rect x="42" y="19" width="16" height="15" rx="2" fill="#ffd91a"/><path d="M50 19V34" stroke="#b9bcc4" stroke-width="2.5"/><rect x="70" y="19" width="16" height="15" rx="2" fill="#ffd91a"/><path d="M78 19V34" stroke="#b9bcc4" stroke-width="2.5"/><path d="M6 38H94V41H6Z" fill="#b9bcc4"/><path d="M1 92H99V97H1Z" fill="#7d8798"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: What is a port?">
+
+  <section id="card-1">
+    <h1>Which door should the package enter?</h1>
+    <button class="scene-button" aria-label="Tap the building">
+      <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="hopper"><use href="#guard" x="-5" y="81" width="161" height="161"/></g><g class="before"><use href="#building" x="126" y="1" width="266" height="266"/><use href="#door" x="144" y="144" width="76" height="76" color="#54baff"/><text x="182.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">11</text><use href="#door" x="220" y="144" width="76" height="76" color="#45edaa"/><text x="258.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">22</text><use href="#door" x="296" y="144" width="76" height="76" color="#b794ff"/><text x="334.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">33</text></g><g class="after"><use href="#building" x="126" y="1" width="266" height="266"/><use href="#door" x="144" y="144" width="76" height="76" color="#54baff"/><text x="182.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">11</text><g class="pop-in" style="--wait:0.00s"><rect x="145" y="142" width="74" height="81" rx="14" fill="none" stroke="#ff80a8" stroke-width="6"/></g><use href="#door" x="220" y="144" width="76" height="76" color="#45edaa"/><text x="258.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">22</text><g class="pop-in" style="--wait:0.12s"><rect x="221" y="142" width="74" height="81" rx="14" fill="none" stroke="#ff80a8" stroke-width="6"/></g><use href="#door" x="296" y="144" width="76" height="76" color="#b794ff"/><text x="334.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">33</text><g class="pop-in" style="--wait:0.24s"><rect x="297" y="142" width="74" height="81" rx="14" fill="none" stroke="#ff80a8" stroke-width="6"/></g></g><use href="#parcel" x="72" y="174" width="68" height="68"/><rect x="85" y="198" width="43" height="29" rx="5" fill="white"/><text x="106" y="220" fill="#171922" font-family="Outfit, sans-serif" font-weight="700" font-size="24" text-anchor="middle">22</text>
+    </svg>
+    </button>
+    <p aria-live="polite">Tap the building</p>
+  </section>
+
+  <section id="card-2">
+    <h2>Port = a numbered communication endpoint</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <rect x="21" y="8" width="358" height="201" rx="15" fill="#484d60"/><rect x="30" y="18" width="340" height="178" rx="15" fill="#151921"/><rect x="3" y="207" width="394" height="15" rx="15" fill="#878fa4"/><rect x="40" y="27" width="100" height="152" rx="9" fill="#303548"/><rect x="40" y="27" width="100" height="15" rx="7" fill="#ff8c42"/><text x="90" y="72" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">A</text><rect x="150" y="27" width="100" height="152" rx="9" fill="#303548"/><rect x="150" y="27" width="100" height="15" rx="7" fill="#54baff"/><text x="200" y="72" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">B</text><rect x="260" y="27" width="100" height="152" rx="9" fill="#303548"/><rect x="260" y="27" width="100" height="15" rx="7" fill="#b794ff"/><text x="310" y="72" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">C</text><use href="#door" x="35" y="77" width="110" height="110" color="#54baff"/><text x="90.0" y="112.2" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="37" text-anchor="middle">11</text><use href="#door" x="145" y="77" width="110" height="110" color="#45edaa"/><text x="200.0" y="112.2" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="37" text-anchor="middle">22</text><use href="#door" x="255" y="77" width="110" height="110" color="#b794ff"/><text x="310.0" y="112.2" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="37" text-anchor="middle">33</text><g class="before"><use href="#parcel" x="5" y="192" width="68" height="68"/><rect x="18" y="216" width="43" height="29" rx="5" fill="white"/><text x="39" y="238" fill="#171922" font-family="Outfit, sans-serif" font-weight="700" font-size="24" text-anchor="middle">22</text></g><g class="after"><g class="slide-in" style="--from-x:-161px;--from-y:51px;--wait:0.00s"><use href="#parcel" x="166" y="141" width="68" height="68"/><rect x="179" y="165" width="43" height="29" rx="5" fill="white"/><text x="200" y="187" fill="#171922" font-family="Outfit, sans-serif" font-weight="700" font-size="24" text-anchor="middle">22</text></g></g>
+    </svg>
+    <button class="action-btn">Deliver</button>
+    <p aria-live="polite">These door numbers are examples.</p>
+  </section>
+
+  <section id="card-3">
+    <h2>Different services use different doors</h2>
+    <div class="things">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#browser" x="0" y="0" width="100" height="100"/></svg><b>Website</b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mail" x="0" y="0" width="100" height="100"/></svg><b>Email</b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#game" x="0" y="0" width="100" height="100"/></svg><b>Game</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="idle"><use href="#door" x="2" y="118" width="132" height="132" color="#54baff"/><text x="68.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">11</text><use href="#door" x="134" y="118" width="132" height="132" color="#45edaa"/><text x="200.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">22</text><use href="#door" x="266" y="118" width="132" height="132" color="#b794ff"/><text x="332.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">33</text><text x="68" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">A</text><text x="200" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">B</text><text x="332" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">C</text></g>
+      <g class="option still o0"><use href="#door" x="2" y="118" width="132" height="132" color="#54baff"/><text x="68.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">11</text><g class="pop-in" style="--wait:0.00s"><rect x="3" y="116" width="130" height="137" rx="14" fill="none" stroke="#ff80a8" stroke-width="6"/></g><use href="#door" x="134" y="118" width="132" height="132" color="#45edaa"/><text x="200.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">22</text><use href="#door" x="266" y="118" width="132" height="132" color="#b794ff"/><text x="332.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">33</text><text x="68" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">A</text><text x="200" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">B</text><text x="332" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">C</text><g class="pop-in" style="--wait:0.00s"><use href="#browser" x="30" y="0" width="76" height="76"/></g><path d="M68 106v12" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+      <g class="option still o1"><use href="#door" x="2" y="118" width="132" height="132" color="#54baff"/><text x="68.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">11</text><use href="#door" x="134" y="118" width="132" height="132" color="#45edaa"/><text x="200.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">22</text><g class="pop-in" style="--wait:0.12s"><rect x="135" y="116" width="130" height="137" rx="14" fill="none" stroke="#ff80a8" stroke-width="6"/></g><use href="#door" x="266" y="118" width="132" height="132" color="#b794ff"/><text x="332.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">33</text><text x="68" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">A</text><text x="200" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">B</text><text x="332" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">C</text><g class="pop-in" style="--wait:0.00s"><use href="#mail" x="162" y="0" width="76" height="76"/></g><path d="M200 106v12" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+      <g class="option still o2"><use href="#door" x="2" y="118" width="132" height="132" color="#54baff"/><text x="68.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">11</text><use href="#door" x="134" y="118" width="132" height="132" color="#45edaa"/><text x="200.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">22</text><use href="#door" x="266" y="118" width="132" height="132" color="#b794ff"/><text x="332.0" y="160.24" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="44" text-anchor="middle">33</text><g class="pop-in" style="--wait:0.24s"><rect x="267" y="116" width="130" height="137" rx="14" fill="none" stroke="#ff80a8" stroke-width="6"/></g><text x="68" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">A</text><text x="200" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">B</text><text x="332" y="105" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="30" text-anchor="middle">C</text><g class="pop-in" style="--wait:0.00s"><use href="#game" x="294" y="0" width="76" height="76"/></g><path d="M332 106v12" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+    <small>Example numbers only.</small>
+  </section>
+
+  <section id="card-4">
+    <h2>IP address or port?</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="idle"><use href="#building" x="126" y="1" width="266" height="266"/><use href="#door" x="144" y="144" width="76" height="76" color="#54baff"/><text x="182.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">11</text><use href="#door" x="220" y="144" width="76" height="76" color="#45edaa"/><text x="258.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">22</text><use href="#door" x="296" y="144" width="76" height="76" color="#b794ff"/><text x="334.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">33</text><use href="#parcel" x="16" y="144" width="68" height="68"/><rect x="29" y="168" width="43" height="29" rx="5" fill="white"/><text x="50" y="190" fill="#171922" font-family="Outfit, sans-serif" font-weight="700" font-size="24" text-anchor="middle">22</text></g>
+      <g class="option still o0"><use href="#building" x="126" y="1" width="266" height="266"/><use href="#door" x="144" y="144" width="76" height="76" color="#54baff"/><text x="182.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">11</text><use href="#door" x="220" y="144" width="76" height="76" color="#45edaa"/><text x="258.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">22</text><use href="#door" x="296" y="144" width="76" height="76" color="#b794ff"/><text x="334.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">33</text><g class="pop-in" style="--wait:0.00s"><rect x="131" y="3" width="259" height="262" rx="14" fill="none" stroke="#b794ff" stroke-width="6"/></g><g class="slide-in" style="--from-x:-74px;--from-y:-14px;--wait:0.00s"><use href="#parcel" x="90" y="158" width="68" height="68"/><rect x="103" y="182" width="43" height="29" rx="5" fill="white"/><text x="124" y="204" fill="#171922" font-family="Outfit, sans-serif" font-weight="700" font-size="24" text-anchor="middle">22</text></g></g>
+      <g class="option still o1"><use href="#building" x="126" y="1" width="266" height="266"/><use href="#door" x="144" y="144" width="76" height="76" color="#54baff"/><text x="182.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">11</text><use href="#door" x="220" y="144" width="76" height="76" color="#45edaa"/><text x="258.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">22</text><g class="pop-in" style="--wait:0.12s"><rect x="221" y="142" width="74" height="81" rx="14" fill="none" stroke="#ff80a8" stroke-width="6"/></g><use href="#door" x="296" y="144" width="76" height="76" color="#b794ff"/><text x="334.0" y="168.32" fill="#141622" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle">33</text><g class="slide-in" style="--from-x:-208px;--from-y:-37px;--wait:0.00s"><use href="#parcel" x="224" y="181" width="68" height="68"/><rect x="237" y="205" width="43" height="29" rx="5" fill="white"/><text x="258" y="227" fill="#171922" font-family="Outfit, sans-serif" font-weight="700" font-size="24" text-anchor="middle">22</text></g></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">IP address</button>
+      <button data-side="1" aria-pressed="false">Port</button>
+    </div>
+    <p aria-live="polite">Try both</p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>What does the door represent?</h2>
+    <svg class="scene" viewBox="-80 -40 560 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-thing"><use href="#door" x="-30" y="76" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#parcel" x="66" y="-36" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#building" x="314" y="66" width="118" height="118"/></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers">
+      <button id="right-answer" data-feedback="Right! A numbered communication endpoint.">Port</button>
+      <button id="wrong-answer" data-feedback="Nope. It represents a port.">Screen size</button>
+    </div>
+    <p id="card-5-text" aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#door" x="169" y="275" width="64" height="64"/>
+    </svg>
+    <h2>Ports help data reach the right service</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../rules/index.html">Next: What are firewall rules?</a>
+      <button id="play-again">Play again</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>
