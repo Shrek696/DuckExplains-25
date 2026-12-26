@@ -133,6 +133,7 @@ No real firewall or device settings are changed.
   password reuse, passphrases, password managers and MFA
 - [Part 24](https://shrek696.github.io/DuckExplains-24/): encryption,
   decryption, keys, symmetric and asymmetric encryption
+- [Part 26](https://shrek696.github.io/DuckExplains-26/): antivirus
 
 ---
 
